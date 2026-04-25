@@ -1,0 +1,57 @@
+using System;
+using System.Net;
+using System.Net.Mail;
+
+namespace EmailHW
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string fromEmail = "skverchinskiy.d@gmail.com";
+            string password = "czqc yupr wjub ycsv"; 
+
+            string toEmail = "dns.lector@ukr.net";
+
+            string code = "123456";
+
+            string subject = "SMTP Dima skverchinkiy ";
+
+            string body = $@"
+<h2>Вітаємо з реєстрацією!</h2>
+<p>Ваш код підтвердження:</p>
+<h1>{code}</h1>
+
+<p>Або натисніть кнопку:</p>
+
+<a href='https://example.com/activate?code={code}'
+style='display:inline-block;padding:10px 20px;
+background-color:blue;color:white;text-decoration:none;color:white;'>
+Підтвердити
+</a>
+";
+
+            MailMessage message = new MailMessage();
+            message.From = new MailAddress(fromEmail);
+            message.To.Add(toEmail);
+            message.Subject = subject;
+            message.Body = body;
+            message.IsBodyHtml = true;
+
+            SmtpClient client = new SmtpClient("smtp.gmail.com", 587);
+            client.EnableSsl = true;
+            client.UseDefaultCredentials = false;   
+            client.Credentials = new NetworkCredential(fromEmail, password);
+
+            try
+            {
+                client.Send(message);
+                Console.WriteLine("Email sent successfully!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+    }
+}
